@@ -1,0 +1,261 @@
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/inter-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/inter-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url('./fonts/material-symbols-outlined.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    height: 100%;
+  }
+  body {
+    font-family: Inter, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+    background-color: #faf8ff;
+    color: #131b2e;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: #dbe1ff;
+    color: #00174b;
+  }
+  button, a, select, input, label {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 1px solid #1d4ed8;
+    outline-offset: 1px;
+  }
+  input[type='checkbox'] {
+    accent-color: #1d4ed8;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+@layer components {
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 py-2 pr-3 rounded-sm text-label-lg font-label-lg text-on-surface-variant pl-3 border-l-2 border-transparent hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150;
+  }
+  .nav-item.active {
+    @apply text-primary font-semibold border-primary bg-surface-container-low;
+  }
+
+  .card {
+    @apply bg-surface-container-lowest border border-[#e2e8f0] rounded;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded text-label-lg font-label-lg transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn px-4 py-2 bg-primary-container text-on-primary border border-primary hover:bg-primary;
+  }
+  .btn-secondary {
+    @apply btn px-4 py-2 bg-surface-container-lowest border border-[#e2e8f0] text-on-surface hover:bg-surface-container-low;
+  }
+  .btn-outline-primary {
+    @apply btn px-4 py-2 bg-surface-container-lowest border border-[#e2e8f0] text-primary hover:bg-surface-container-low;
+  }
+  .btn-danger {
+    @apply btn px-4 py-2 bg-error text-on-error border border-error hover:opacity-90;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5;
+  }
+
+  .icon-btn {
+    @apply p-2 rounded-sm border border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface hover:border-[#e2e8f0] transition-colors duration-150;
+  }
+
+  .input {
+    @apply w-full px-3 py-1.5 rounded-sm bg-surface-container-lowest border border-[#e2e8f0] text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container transition-all;
+  }
+  .select {
+    @apply w-full px-3 py-1.5 rounded-sm bg-surface-container-lowest border border-[#e2e8f0] text-body-md font-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container transition-all;
+  }
+  .field-label {
+    @apply block text-label-lg font-label-lg text-on-surface;
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4 animate-fade-in;
+  }
+  .modal-card {
+    @apply bg-surface-container-lowest border border-outline-variant rounded shadow-[0_10px_25px_-5px_rgba(15,23,42,0.16),0_4px_10px_-2px_rgba(15,23,42,0.08)] w-full overflow-hidden;
+  }
+
+  .toast-item {
+    @apply flex items-center gap-2.5 px-4 py-2.5 rounded-sm bg-inverse-surface text-inverse-on-surface border border-outline text-body-sm font-body-sm shadow-[0_8px_20px_-6px_rgba(15,23,42,0.35)] animate-toast-in max-w-md;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, #eaedff 25%, #f2f3ff 37%, #eaedff 63%);
+    background-size: 400% 100%;
+    animation: skeletonShimmer 1.4s ease infinite;
+  }
+  @keyframes skeletonShimmer {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+  }
+
+  .switch-track {
+    @apply w-10 h-5 bg-outline-variant rounded-sm relative transition-colors duration-150;
+  }
+  .peer:checked ~ .switch-track {
+    @apply bg-primary-container;
+  }
+  .switch-thumb {
+    @apply absolute top-[2px] left-[2px] w-4 h-4 bg-surface-container-lowest rounded-sm transition-transform duration-150;
+  }
+  .peer:checked ~ .switch-track .switch-thumb {
+    transform: translateX(20px);
+  }
+  .switch-track-sm {
+    @apply w-9 h-5;
+  }
+  .peer:checked ~ .switch-track-sm .switch-thumb {
+    transform: translateX(16px);
+  }
+}
+
+/* Overlay window has a transparent canvas; the banner itself is opaque. */
+body.overlay-body {
+  background: transparent !important;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+body.overlay-body #alert-banner {
+  animation: none;
+}
+
+/* Capture helper window is never visible. */
+body.capture-body {
+  margin: 0;
+  background: #000;
+  overflow: hidden;
+}
+body.capture-body video, body.capture-body canvas {
+  display: none;
+}
+
+/* Subtle focus treatment for custom checkbox cards */
+.rule-card {
+  @apply flex items-start gap-3 p-3.5 rounded-sm border border-[#e2e8f0] bg-surface hover:bg-surface-container-low/60 cursor-pointer transition-colors;
+}
+.rule-card:has(input:checked) {
+  border-color: rgba(29, 78, 216, 0.35);
+  background: #f7f9ff;
+}
+.rule-card:has(input:not(:checked)) {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Overlay banner states ---------- */
+.badge-capturing {
+  background: rgba(255, 218, 214, 0.65);
+  border-color: rgba(186, 26, 26, 0.22);
+  color: #93000a;
+}
+.badge-capturing .badge-dot { background: #ba1a1a; }
+.badge-captured {
+  background: rgba(108, 248, 187, 0.34);
+  border-color: rgba(0, 108, 73, 0.28);
+  color: #005236;
+}
+.badge-captured .badge-dot { background: #006c49; }
+.badge-failed {
+  background: #ffdad6;
+  border-color: rgba(186, 26, 26, 0.28);
+  color: #93000a;
+}
+.badge-failed .badge-dot { background: #ba1a1a; }
+.badge-idle {
+  background: #f2f3ff;
+  border-color: #e2e8f0;
+  color: #434655;
+}
+.badge-idle .badge-dot { background: #737686; }
+
+@keyframes overlayDropIn {
+  0% { opacity: 0; transform: translateY(-18px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.overlay-enter {
+  animation: overlayDropIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.records-check{accent-color:#1d4ed8}

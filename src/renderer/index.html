@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'">
+  <title>LyteClass+ 班级监控</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div id="app" class="min-h-screen flex">
+    <div id="mobile-backdrop" class="hidden fixed inset-0 z-40 bg-on-surface/40 lg:hidden"></div>
+
+    <!-- Left Navigation Rail -->
+    <aside id="sidebar" class="hidden lg:flex flex-col justify-between fixed left-0 top-0 h-full w-60 px-3 py-4 bg-surface-container-lowest border-r border-[#e2e8f0] z-40">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-8 h-8 rounded-sm bg-primary-container text-on-primary flex items-center justify-center shrink-0 border border-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <rect height="5" rx="0.5" width="6" x="9" y="10"></rect>
+              <path d="M10 10V8a2 2 0 1 1 4 0v2"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="text-title-lg font-title-lg text-on-surface font-bold tracking-tight truncate">LyteClass+</span>
+            <span class="text-label-md font-label-md text-on-surface-variant truncate">班级电脑监控终端</span>
+          </div>
+        </div>
+
+        <nav aria-label="主导航" class="flex flex-col gap-1">
+          <button type="button" class="nav-item text-left" data-route="dashboard">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+              <rect height="7" rx="1" width="7" x="3" y="3"></rect>
+              <rect height="7" rx="1" width="7" x="14" y="3"></rect>
+              <rect height="7" rx="1" width="7" x="14" y="14"></rect>
+              <rect height="7" rx="1" width="7" x="3" y="14"></rect>
+            </svg>
+            <span>监控主控制台</span>
+          </button>
+          <button type="button" class="nav-item text-left" data-route="records">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span>抓拍记录与日志</span>
+          </button>
+          <button type="button" class="nav-item text-left" data-route="schedule">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+              <line x1="4" x2="20" y1="21" y2="21"></line>
+              <line x1="4" x2="20" y1="14" y2="14"></line>
+              <line x1="4" x2="20" y1="7" y2="7"></line>
+              <circle cx="8" cy="7" r="2"></circle>
+              <circle cx="16" cy="14" r="2"></circle>
+              <circle cx="10" cy="21" r="2"></circle>
+            </svg>
+            <span>监控时段与规则</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-4 border-t border-[#e2e8f0]">
+        <button type="button" id="sidebar-verify-btn" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-sm border border-[#e2e8f0] bg-surface-container-low text-primary font-label-lg text-label-lg hover:bg-surface-container transition-colors duration-150">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span id="sidebar-verify-text">管理员验证</span>
+        </button>
+        <button type="button" id="lock-console-btn" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-sm border border-[#e2e8f0] bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" title="锁定主控制台页面，需管理员密码解锁">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect height="11" rx="1" width="18" x="3" y="11"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>锁定控制页面</span>
+        </button>
+        <button type="button" class="nav-item text-left" data-route="settings">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect height="14" rx="1" width="20" x="2" y="3"></rect>
+            <line x1="8" x2="16" y1="21" y2="21"></line>
+            <line x1="12" x2="12" y1="17" y2="21"></line>
+          </svg>
+          <span>托盘与浮层设置</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-60">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-[#e2e8f0]">
+        <div class="flex justify-between items-center w-full px-6 py-2.5 gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" id="mobile-menu-btn" aria-label="打开菜单" class="lg:hidden p-1.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low border border-[#e2e8f0]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+                <line x1="3" x2="21" y1="12" y2="12"></line>
+                <line x1="3" x2="21" y1="6" y2="6"></line>
+                <line x1="3" x2="21" y1="18" y2="18"></line>
+              </svg>
+            </button>
+            <span class="text-title-lg font-title-lg text-on-surface font-bold tracking-tight whitespace-nowrap">LyteClass+ 班级监控</span>
+            <span id="header-status-chip" class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 rounded-sm border text-label-md font-label-md whitespace-nowrap"></span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div class="hidden md:flex items-center relative w-56 xl:w-64">
+              <svg class="w-4 h-4 text-on-surface-variant absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+              </svg>
+              <input id="global-search" class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low border border-[#e2e8f0] rounded-sm text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container focus:bg-surface-container-lowest transition-colors" placeholder="快速检索记录、进程或终端..." type="text" autocomplete="off" spellcheck="false">
+            </div>
+            <button type="button" id="lock-screen-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-error text-on-error border border-error text-label-lg font-label-lg hover:opacity-90 transition-colors duration-150">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect height="11" rx="1" width="18" x="3" y="11"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>紧急锁屏</span>
+            </button>
+            <button type="button" id="bell-btn" aria-label="通知" class="relative p-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface border border-transparent hover:border-[#e2e8f0] transition-colors duration-150">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span id="bell-dot" class="hidden w-2 h-2 rounded-sm bg-tertiary-container absolute top-1.5 right-1.5"></span>
+            </button>
+            <button type="button" id="help-btn" aria-label="帮助" class="p-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface border border-transparent hover:border-[#e2e8f0] transition-colors duration-150">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" x2="12.01" y1="17" y2="17"></line>
+              </svg>
+            </button>
+            <button type="button" id="avatar-btn" title="管理员设置" class="w-8 h-8 rounded-sm bg-surface-container-low border border-[#e2e8f0] text-primary font-semibold text-body-sm flex items-center justify-center hover:bg-surface-container transition-colors">管</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="view" class="flex-1 p-6 max-w-7xl w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <div id="notif-popover" class="hidden fixed right-6 top-14 z-40 w-80 card shadow-[0_10px_25px_-5px_rgba(15,23,42,0.16),0_4px_10px_-2px_rgba(15,23,42,0.08)] overflow-hidden"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 items-end pointer-events-none"></div>
+  <div id="setup-root"></div>
+  <div id="lock-root" class="hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "lyteclass",
+  "productName": "LyteClass+",
+  "version": "1.2.0",
+  "description": "LyteClass+ 班级电脑监控终端 — 本地课堂行为记录与提醒工具",
+  "main": "src/main/main.js",
+  "author": "vobl",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/renderer/input.css -o ./src/renderer/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/renderer/input.css -o ./src/renderer/styles.css --watch",
+    "start": "electron .",
+    "test": "node --test test/unit.test.js",
+    "test:e2e": "node test/e2e.js",
+    "package:win": "electron-packager . \"LyteClass+\" --platform=win32 --arch=x64 --out=dist --overwrite --app-version=1.2.0 --icon=src/renderer/assets/icon.ico --prune=true --ignore=\"^/(test|dist|scripts|\\.github|screenshots|build|parts)|^/(README\\.md|CHANGELOG\\.md|LICENSE|package-lock\\.json|tailwind\\.config\\.js)$\" --win32metadata.CompanyName=LyteClass+ --win32metadata.ProductName=LyteClass+ --win32metadata.FileDescription=\"LyteClass+ 班级电脑监控终端\" --win32metadata.InternalName=LyteClass+",
+    "build:installer": "python build/build_installer.py all"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@fontsource/inter": "^5.2.8",
+    "electron": "38.8.6",
+    "material-symbols": "^0.51.0",
+    "playwright-core": "^1.55.0",
+    "tailwindcss": "3.4.19"
+  }
+}

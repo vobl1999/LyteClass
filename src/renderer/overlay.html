@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>LyteClass+ 提醒浮层</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="overlay-body font-sans text-on-surface">
+  <div id="overlay-root" class="w-screen h-screen flex items-start justify-center p-2">
+    <div id="alert-banner" role="alert" aria-live="assertive" class="w-full bg-surface-container-lowest/95 backdrop-blur-xl border border-outline-variant rounded shadow-[0_12px_28px_-6px_rgba(15,23,42,0.22),0_4px_10px_-2px_rgba(15,23,42,0.10)] overflow-hidden">
+      <div class="h-1 w-full bg-error"></div>
+      <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="relative flex items-center justify-center w-11 h-11 rounded bg-error-container/60 border border-error/25 text-error">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <line x1="12" x2="12" y1="8" y2="12"></line>
+              <line x1="12" x2="12.01" y1="16" y2="16"></line>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div id="state-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border w-fit badge-capturing">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-error badge-dot"></span>
+              </span>
+              <span id="state-text" class="text-label-sm font-label-sm">正在抓拍</span>
+            </div>
+            <span class="text-label-sm font-label-sm text-on-surface-variant mt-1">本地安全留证</span>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <h1 id="overlay-title" class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight">你的行为已被记录</h1>
+          <p id="overlay-subtitle" class="text-body-sm font-body-sm text-on-surface-variant mt-0.5 leading-relaxed truncate">检测到受控操作，系统已自动调用摄像头留存记录</p>
+          <div class="mt-1.5 flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-label-sm font-label-sm text-on-surface-variant">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect height="14" rx="1" width="20" x="2" y="3"></rect>
+                <line x1="8" x2="16" y1="21" y2="21"></line>
+                <line x1="12" x2="12" y1="17" y2="21"></line>
+              </svg>
+              <span id="overlay-terminal">终端</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant text-label-sm font-label-sm text-on-surface-variant">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="overlay-time">监控时段 · 00:00:00</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="dismiss-btn" class="px-3.5 py-2 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low border border-outline-variant transition-all duration-150 active:scale-95 shrink-0" type="button">已知晓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>
